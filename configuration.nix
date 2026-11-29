@@ -317,9 +317,10 @@
     xrandr
     xxd
     xwininfo
-    # En fait je vais utiliser le paquet nix
+    # En fait je vais utiliser le paquet nix -- Plus si sur ? Tester juste avec ProntonPlus
     steamtinkerlaunch
     cabextract
+    protontricks # winetricks for Steam
 
     # ----------------------------------------
     # Gaming (Hors Steam)
