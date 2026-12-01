@@ -1,3 +1,3 @@
 #!/usr/bin/env bash
-current=$(bluetoothctl devices)
-echo "${current:25}"
+bluetoothctl devices Connected | cut -d ' ' -f 3-
+#Découpe la ligne aux espaces et garde tout à partir du 3e champ
