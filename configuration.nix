@@ -351,7 +351,6 @@
     mpv
     imagemagick
     cava
-    pear-desktop # youtube-music
     deezer-desktop
     ruffle
   ];
