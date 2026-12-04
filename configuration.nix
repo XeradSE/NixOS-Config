@@ -352,7 +352,7 @@
     mpv
     imagemagick
     cava
-    deezer-desktop
+    deezer-enhanced
     ruffle
   ];
 
