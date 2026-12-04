@@ -307,7 +307,6 @@
     cmake
     gnumake
     protege
-    antigravity
 
     # ----------------------------------------
     # Gaming (Steam)
