@@ -345,6 +345,7 @@
     telegram-desktop
     whatsie
     obsidian
+    krita
 
     # ----------------------------------------
     # Multimédia
