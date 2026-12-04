@@ -171,7 +171,7 @@ hl.bind(
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
-hl.bind(mainMod .. " + P", hl.dsp.layout("pseudo"))
+hl.bind(mainMod .. " + P", hl.dsp.layout("pseudo")) -- Ne fonctionne pas + ???
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))
 hl.bind(mainMod .. " + F11", hl.dsp.window.fullscreen({ "fullscreen", "toggle" }))
 
