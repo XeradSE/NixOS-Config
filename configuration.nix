@@ -368,6 +368,7 @@
       freetype
       libx11
       libdrm
+      e2fsprogs
     ];
   };
 
