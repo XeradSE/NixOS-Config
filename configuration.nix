@@ -387,6 +387,7 @@
       libgpg-error
       wayland
       libxkbcommon
+      libpulseaudio
     ];
   };
 
