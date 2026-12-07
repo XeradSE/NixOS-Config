@@ -370,6 +370,7 @@
       libdrm
       e2fsprogs
       libxcb
+      alsa-lib
     ];
   };
 
