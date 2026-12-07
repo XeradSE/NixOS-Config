@@ -366,6 +366,7 @@
       fribidi
       fontconfig
       freetype
+      libx11
     ];
   };
 
