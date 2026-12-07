@@ -382,8 +382,6 @@
       fribidi
       fontconfig
       freetype
-      xorg.libX11
-      xorg.libxcb
       e2fsprogs
       gmp
       libgpg-error
