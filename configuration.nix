@@ -365,6 +365,7 @@
       harfbuzz
       fribidi
       fontconfig
+      freetype
     ];
   };
 
