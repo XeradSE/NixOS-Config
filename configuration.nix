@@ -369,6 +369,7 @@
       libx11
       libdrm
       e2fsprogs
+      libxcb
     ];
   };
 
