@@ -363,6 +363,8 @@
       libusb1
       libGLX
       harfbuzz
+      fribidi
+      fontconfig
     ];
   };
 
