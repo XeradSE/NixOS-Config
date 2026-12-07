@@ -371,6 +371,22 @@
       e2fsprogs
       libxcb
       alsa-lib
+      stdenv.cc.cc.lib
+      zlib
+      libusb1
+      libglvnd
+      vulkan-loader
+      libdrm
+      alsa-lib
+      harfbuzz
+      fribidi
+      fontconfig
+      freetype
+      xorg.libX11
+      xorg.libxcb
+      e2fsprogs
+      gmp
+      libgpg-error
     ];
   };
 
