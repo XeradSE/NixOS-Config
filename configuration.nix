@@ -284,6 +284,7 @@
     awww
     waypaper
     ffmpeg
+    glibc
 
     # ----------------------------------------
     # Environnement Hyprland (Modules)
