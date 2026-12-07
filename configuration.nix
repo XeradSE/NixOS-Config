@@ -361,6 +361,7 @@
     libraries = with pkgs; [
       glibc
       libusb1
+      libGLX
     ];
   };
 
