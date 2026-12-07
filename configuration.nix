@@ -385,6 +385,8 @@
       e2fsprogs
       gmp
       libgpg-error
+      wayland
+      libxkbcommon
     ];
   };
 
