@@ -367,6 +367,7 @@
       fontconfig
       freetype
       libx11
+      libdrm
     ];
   };
 
