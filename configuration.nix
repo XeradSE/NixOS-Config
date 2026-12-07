@@ -362,6 +362,7 @@
       glibc
       libusb1
       libGLX
+      harfbuzz
     ];
   };
 
