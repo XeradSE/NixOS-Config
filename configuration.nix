@@ -284,8 +284,6 @@
     awww
     waypaper
     ffmpeg
-    glibc
-    libusb1
 
     # ----------------------------------------
     # Environnement Hyprland (Modules)
@@ -357,6 +355,14 @@
     deezer-enhanced
     ruffle
   ];
+
+  programs.nix-ld = {
+    enable = true;
+    libraries = with pkgs; [
+      glibc
+      libusb1
+    ];
+  };
 
   hardware.graphics = {
     enable = true;
