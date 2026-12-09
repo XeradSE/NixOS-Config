@@ -9,7 +9,7 @@
 
   imports = [ inputs.degoog.nixosModules.default ];
 
-  boot.kernelPackages = pkgs.linuxPackages_zen;
+  boot.kernelPackages = pkgs.linuxPackages_latest;
   # boot.kernelPackages = pkgs.linuxPackages_6_12;
 
   # Connecte l'utilisateur xerad automatiquement sur le TTY1
@@ -41,7 +41,7 @@
     open = false; # Utilise les pilotes propriétaires fermés
     nvidiaSettings = true;
     # "production" est plus stable, "beta" est parfois nécessaire pour les cartes très récentes
-    package = config.boot.kernelPackages.nvidiaPackages.beta;
+    package = config.boot.kernelPackages.nvidiaPackages.desktop;
   };
 
   services.degoog = {
