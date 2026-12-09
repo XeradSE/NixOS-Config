@@ -283,8 +283,6 @@ in
     wiremix
     coreutils
     findutils
-    awww
-    waypaper
     ffmpeg
 
     # ----------------------------------------
