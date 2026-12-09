@@ -22,6 +22,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nixpkgs-moonlight.url = "github:NixOS/nixpkgs/6fcc160353f63555b560f25588925133c8f61f2a";
+    skwd-wall = {
+      url = "github:liixini/skwd-wall/nix";
+    };
   };
 
   # Ce que ton Flake va générer en sortie

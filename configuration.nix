@@ -6,13 +6,14 @@
   config,
   lib,
   pkgs,
+  inputs,
   ...
 }:
-
+let
+  skwd-wall = inputs.skwd-wall.programs.${pkgs.stdenv.hostPlatform.system}.default;
+in
 {
   imports = [
-    # Include the results of the hardware scan.
-    # ./hardware-configuration.nix -- done by flake
   ];
 
   # Use the systemd-boot EFI boot loader.
@@ -283,6 +284,7 @@
     findutils
     awww
     waypaper
+    skwd-wall
     ffmpeg
 
     # ----------------------------------------
@@ -412,6 +414,10 @@
     autoStart = false; # On laisse ton hyprland.lua s'en charger pour le moment
     capSysAdmin = true; # C'est LA ligne magique qui autorise la capture KMS silencieuse
     openFirewall = true; # Ouvre automatiquement les ports pour Moonlight
+  };
+
+  services.skwd-deck = {
+    enable = true;
   };
 
   programs.ssh.startAgent = true;
