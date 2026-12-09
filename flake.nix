@@ -59,13 +59,14 @@
             # + On active le module Home Manager
             inputs.home-manager.nixosModules.home-manager
             {
-              home-manager.useGlobalPkgs = true;
-              home-manager.useUserPackages = true;
-              home-manager.backupFileExtension = "backup";
-
-              # + On dit à Home Manager de lire la config de ton utilisateur
-              # Remplace "kbetuel" par ton vrai nom d'utilisateur système
-              home-manager.users.xerad = import ./home.nix;
+              home-manager = {
+                useGlobalPkgs = true;
+                useUserPackages = true;
+                backupFileExtension = "backup";
+                users = {
+                  xerad = import ./home.nix;
+                };
+              };
             }
 
             (
@@ -105,10 +106,14 @@
 
             inputs.home-manager.nixosModules.home-manager
             {
-              home-manager.useGlobalPkgs = true;
-              home-manager.useUserPackages = true;
-              home-manager.backupFileExtension = "backup";
-              home-manager.users.xerad = import ./home.nix;
+              home-manager = {
+                useGlobalPkgs = true;
+                useUserPackages = true;
+                backupFileExtension = "backup";
+                users = {
+                  xerad = import ./home.nix;
+                };
+              };
             }
 
             (

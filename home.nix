@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ pkgs, ... }:
 
 {
   # Remplace par ton nom d'utilisateur et ton dossier personnel
