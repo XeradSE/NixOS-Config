@@ -30,10 +30,8 @@
   # Ce que ton Flake va générer en sortie
   outputs =
     {
-      self,
       nixpkgs,
       nix-flatpak,
-      wlctl,
       ...
     }@inputs:
     {
@@ -84,7 +82,7 @@
                   })
                 ];
                 environment.systemPackages = [
-                  inputs.wlctl.packages.${pkgs.stdenv.hostPlatform.system}.default
+                  inputs.wlctl.packages.${pkgs.stdenv.hostPlatform.stdenv.hostPlatform.system}.default
                 ];
               }
             )
@@ -122,7 +120,8 @@
                 nixpkgs.overlays = [
                   inputs.millennium.overlays.default
                   (final: prev: {
-                    moonlight-qt = inputs.nixpkgs-moonlight.legacyPackages.${prev.system}.moonlight-qt;
+                    moonlight-qt =
+                      inputs.nixpkgs-moonlight.legacyPackages.${prev.stdenv.hostPlatform.system}.moonlight-qt;
                   })
                 ];
                 environment.systemPackages = [
