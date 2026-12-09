@@ -10,7 +10,7 @@
   ...
 }:
 let
-  skwd-wall = inputs.skwd-wall.programs.${pkgs.stdenv.hostPlatform.system}.default;
+  skwd-wall = inputs.skwd-wall.packages.${pkgs.stdenv.hostPlatform.system}.default;
 in
 {
   imports = [
