@@ -35,6 +35,7 @@
   systemd.targets.hybrid-sleep.enable = false;
 
   services.xserver.videoDrivers = [ "nvidia" ];
+
   hardware.nvidia = {
     modesetting.enable = true;
     open = false; # Utilise les pilotes propriétaires fermés
