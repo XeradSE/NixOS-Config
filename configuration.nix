@@ -14,6 +14,7 @@ let
 in
 {
   imports = [
+    inputs.skwd-wall.nixosModules.default
   ];
 
   # Use the systemd-boot EFI boot loader.
@@ -284,7 +285,6 @@ in
     findutils
     awww
     waypaper
-    skwd-wall
     ffmpeg
 
     # ----------------------------------------
@@ -414,6 +414,10 @@ in
     autoStart = false; # On laisse ton hyprland.lua s'en charger pour le moment
     capSysAdmin = true; # C'est LA ligne magique qui autorise la capture KMS silencieuse
     openFirewall = true; # Ouvre automatiquement les ports pour Moonlight
+  };
+
+  services.skwd-deck = {
+    enable = true;
   };
 
   programs.ssh.startAgent = true;
