@@ -228,10 +228,10 @@
       {
         appId = "ai.storyteller.artcraft-launcher";
         bundle = "${pkgs.fetchurl {
-          url = "https://github.com/storytold/craft-launcher/releases/download/v0.20.7/artcraft-launcher-0.20.7-linux-x86_64.flatpak";
-          sha256 = "0ifhrbcja4q7afnnh3zbp2gfqymdqmn9m6p15g92ym04gakw8bfl";
+          url = "https://github.com/storytold/craft-launcher/releases/download/v0.20.9/artcraft-launcher-0.20.9-linux-x86_64.flatpak";
+          sha256 = "0pxxi84v6s9a39y84y27a6bsvvmng28fkdbdw167lvrqb5cy9p7c";
         }}";
-        sha256 = "0ifhrbcja4q7afnnh3zbp2gfqymdqmn9m6p15g92ym04gakw8bfl";
+        sha256 = "0pxxi84v6s9a39y84y27a6bsvvmng28fkdbdw167lvrqb5cy9p7c";
       }
       "moe.launcher.an-anime-game-launcher"
     ];
