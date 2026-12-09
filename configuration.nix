@@ -416,9 +416,5 @@ in
     openFirewall = true; # Ouvre automatiquement les ports pour Moonlight
   };
 
-  services.skwd-deck = {
-    enable = true;
-  };
-
   programs.ssh.startAgent = true;
 }
