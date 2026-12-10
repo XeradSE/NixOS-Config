@@ -58,7 +58,6 @@ Rectangle {
     
                 Process {
                   id: blueProc
-                  // Commande pour récupérer le nom du réseau WiFi actif sous KDE
                   command: ["sh", "-c", "/home/xerad/.config/quickshell/forge/scripts/get_bluetooth.sh"]
                   stdout: StdioCollector {
                     onStreamFinished: {
