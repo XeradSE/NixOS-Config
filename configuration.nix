@@ -60,7 +60,84 @@
   # services.xserver.enable = true;
 
   # Configure keymap in X11
-  services.xserver.xkb.layout = "fr";
+
+  services = {
+    xserver.xkb.layout = "fr";
+    udisks2.enable = true;
+
+    # Réseau et Connectivité
+    tailscale.enable = true;
+    # services.blueman.enable = true; # Interface graphique pour le Bluetooth
+
+    # Impression
+    printing = {
+      enable = true;
+      drivers = with pkgs; [
+        hplip
+        brlaser
+      ]; # brlaser couvre les modèles Brother HL
+    };
+
+    # Audio (Pipewire remplace PulseAudio et ALSA)
+    pipewire = {
+      enable = true;
+      alsa.enable = true;
+      alsa.support32Bit = true;
+      pulse.enable = true;
+    };
+
+    # Divers
+    flatpak = {
+      enable = true;
+
+      # On s'assure que le dépôt officiel Flathub est bien présent
+      remotes = [
+        {
+          name = "flathub";
+          location = "https://dl.flathub.org/repo/flathub.flatpakrepo";
+        }
+      ];
+
+      # Ta liste d'applications déclaratives (utilise l'ID complet)
+      packages = [
+        "com.github.tchx84.Flatseal"
+        "org.jdownloader.JDownloader"
+        {
+          appId = "ai.storyteller.artcraft-launcher";
+          bundle = "${pkgs.fetchurl {
+            url = "https://github.com/storytold/craft-launcher/releases/download/v0.20.9/artcraft-launcher-0.20.9-linux-x86_64.flatpak";
+            sha256 = "0pxxi84v6s9a39y84y27a6bsvvmng28fkdbdw167lvrqb5cy9p7c";
+          }}";
+          sha256 = "0pxxi84v6s9a39y84y27a6bsvvmng28fkdbdw167lvrqb5cy9p7c";
+        }
+        "moe.launcher.an-anime-game-launcher"
+      ];
+
+      # Bonus : mettre à jour les Flatpaks automatiquement en tâche de fond
+      update.auto = {
+        enable = true;
+        onCalendar = "weekly";
+      };
+    };
+
+    gvfs.enable = true; # Pour la corbeille et le montage USB
+
+    sunshine = {
+      enable = true;
+      autoStart = false; # On laisse ton hyprland.lua s'en charger pour le moment
+      capSysAdmin = true; # C'est LA ligne magique qui autorise la capture KMS silencieuse
+      openFirewall = true; # Ouvre automatiquement les ports pour Moonlight
+    };
+
+    skwd-deck = {
+      enable = true;
+    };
+
+  };
+
+  security.rtkit.enable = true;
+  hardware.bluetooth.enable = true;
+
   # services.xserver.xkb.options = "eurosign:e,caps:escape";
 
   # Enable CUPS to print documents.
@@ -73,8 +150,6 @@
   #   enable = true;
   #   pulse.enable = true;
   # };
-
-  services.udisks2.enable = true;
 
   nix.settings.experimental-features = [
     "nix-command"
@@ -155,23 +230,69 @@
   # 1. SERVICES ET MODULES (Remplace les paquets isolés)
   # ==========================================
 
-  # Environnement de bureau et Portails
-  programs.hyprland.enable = true;
+  programs = {
 
-  # Gaming (Steam installe automatiquement les lib32, Proton, et Gamescope)
-  # nixpkgs.overlays = [ inputs.millennium.overlays.default ];
-  programs.steam = {
-    enable = true;
-    remotePlay.openFirewall = true;
-    dedicatedServer.openFirewall = true;
-    package = pkgs.millennium-steam;
-    gamescopeSession.enable = true;
+    # Environnement de bureau et Portails
+    hyprland.enable = true;
+
+    # Gaming (Steam installe automatiquement les lib32, Proton, et Gamescope)
+    # nixpkgs.overlays = [ inputs.millennium.overlays.default ];
+    steam = {
+      enable = true;
+      remotePlay.openFirewall = true;
+      dedicatedServer.openFirewall = true;
+      package = pkgs.millennium-steam;
+      gamescopeSession.enable = true;
+    };
+    gamemode.enable = true;
+
+    # Shells
+    zsh.enable = true;
+    # programs.fish.enable = true; # Si tu utilises fish en alternative
+
+    nix-ld = {
+      enable = true;
+      libraries = with pkgs; [
+        glibc
+        libusb1
+        libGLX
+        harfbuzz
+        fribidi
+        fontconfig
+        freetype
+        libx11
+        libdrm
+        e2fsprogs
+        libxcb
+        alsa-lib
+        stdenv.cc.cc.lib
+        zlib
+        libusb1
+        libglvnd
+        vulkan-loader
+        libdrm
+        alsa-lib
+        harfbuzz
+        fribidi
+        fontconfig
+        freetype
+        e2fsprogs
+        gmp
+        libgpg-error
+        wayland
+        libxkbcommon
+        libpulseaudio
+      ];
+    };
+
+    direnv = {
+      enable = true;
+      nix-direnv.enable = true;
+    };
+
+    ssh.startAgent = true;
+
   };
-  programs.gamemode.enable = true;
-
-  # Shells
-  programs.zsh.enable = true;
-  # programs.fish.enable = true; # Si tu utilises fish en alternative
 
   # Virtualisation
   virtualisation.virtualbox.host.enable = true;
@@ -185,65 +306,6 @@
   # programs.virt-manager.enable = true;
 
   virtualisation.docker.enable = true;
-
-  # Réseau et Connectivité
-  services.tailscale.enable = true;
-  hardware.bluetooth.enable = true;
-  # services.blueman.enable = true; # Interface graphique pour le Bluetooth
-
-  # Impression
-  services.printing = {
-    enable = true;
-    drivers = with pkgs; [
-      hplip
-      brlaser
-    ]; # brlaser couvre les modèles Brother HL
-  };
-
-  # Audio (Pipewire remplace PulseAudio et ALSA)
-  security.rtkit.enable = true;
-  services.pipewire = {
-    enable = true;
-    alsa.enable = true;
-    alsa.support32Bit = true;
-    pulse.enable = true;
-  };
-
-  # Divers
-  services.flatpak = {
-    enable = true;
-
-    # On s'assure que le dépôt officiel Flathub est bien présent
-    remotes = [
-      {
-        name = "flathub";
-        location = "https://dl.flathub.org/repo/flathub.flatpakrepo";
-      }
-    ];
-
-    # Ta liste d'applications déclaratives (utilise l'ID complet)
-    packages = [
-      "com.github.tchx84.Flatseal"
-      "org.jdownloader.JDownloader"
-      {
-        appId = "ai.storyteller.artcraft-launcher";
-        bundle = "${pkgs.fetchurl {
-          url = "https://github.com/storytold/craft-launcher/releases/download/v0.20.9/artcraft-launcher-0.20.9-linux-x86_64.flatpak";
-          sha256 = "0pxxi84v6s9a39y84y27a6bsvvmng28fkdbdw167lvrqb5cy9p7c";
-        }}";
-        sha256 = "0pxxi84v6s9a39y84y27a6bsvvmng28fkdbdw167lvrqb5cy9p7c";
-      }
-      "moe.launcher.an-anime-game-launcher"
-    ];
-
-    # Bonus : mettre à jour les Flatpaks automatiquement en tâche de fond
-    update.auto = {
-      enable = true;
-      onCalendar = "weekly";
-    };
-  };
-  services.gvfs.enable = true; # Pour la corbeille et le montage USB
-  # no longer needed - programs.adb.enable = true;  # Remplace android-udev
 
   # ==========================================
   # 2. POLICES D'ÉCRITURE
@@ -360,41 +422,6 @@
     ruffle
   ];
 
-  programs.nix-ld = {
-    enable = true;
-    libraries = with pkgs; [
-      glibc
-      libusb1
-      libGLX
-      harfbuzz
-      fribidi
-      fontconfig
-      freetype
-      libx11
-      libdrm
-      e2fsprogs
-      libxcb
-      alsa-lib
-      stdenv.cc.cc.lib
-      zlib
-      libusb1
-      libglvnd
-      vulkan-loader
-      libdrm
-      alsa-lib
-      harfbuzz
-      fribidi
-      fontconfig
-      freetype
-      e2fsprogs
-      gmp
-      libgpg-error
-      wayland
-      libxkbcommon
-      libpulseaudio
-    ];
-  };
-
   hardware.graphics = {
     enable = true;
     enable32Bit = true;
@@ -408,21 +435,4 @@
     TERMINAL = "kitty";
   };
 
-  programs.direnv = {
-    enable = true;
-    nix-direnv.enable = true;
-  };
-
-  services.sunshine = {
-    enable = true;
-    autoStart = false; # On laisse ton hyprland.lua s'en charger pour le moment
-    capSysAdmin = true; # C'est LA ligne magique qui autorise la capture KMS silencieuse
-    openFirewall = true; # Ouvre automatiquement les ports pour Moonlight
-  };
-
-  services.skwd-deck = {
-    enable = true;
-  };
-
-  programs.ssh.startAgent = true;
 }

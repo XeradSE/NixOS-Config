@@ -13,7 +13,27 @@
   boot.kernelPackages = pkgs.linuxPackages_6_12;
 
   # Connecte l'utilisateur xerad automatiquement sur le TTY1
-  services.getty.autologinUser = "xerad";
+  services = {
+    getty = {
+      autologinUser = "xerad";
+    };
+    xserver = {
+      videoDrivers = [ "nvidia" ];
+    };
+    degoog = {
+      enable = true;
+      configurePostgres = true;
+
+      environment = {
+        # DEGOOG_UNIX_SOCKET = "/var/run/degoog/degoog.sock";
+        # Other environment variables can be found at https://degoog-org.github.io/docs/environment-variables.html
+        DEGOOG_SETTINGS_PASSWORDS = "2017";
+        DEGOOG_PUBLIC_INSTANCE = false; # Désactive le mode public
+      };
+
+      # Other option definitions can be found at https://github.com/degoog-org/degoog/blob/main/third-party/nix/module.nix
+    };
+  };
 
   networking.hostName = "desktop";
 
@@ -29,12 +49,15 @@
   networking.networkmanager.wifi.powersave = false;
 
   # Sécurités anti-sommeil pour le streaming Sunshine (équivalent à systemctl mask)
-  systemd.targets.sleep.enable = false;
-  systemd.targets.suspend.enable = false;
-  systemd.targets.hibernate.enable = false;
-  systemd.targets.hybrid-sleep.enable = false;
 
-  services.xserver.videoDrivers = [ "nvidia" ];
+  systemd = {
+    targets = {
+      sleep.enable = false;
+      suspend.enable = false;
+      hibernate.enable = false;
+      hybrid-sleep.enable = false;
+    };
+  };
 
   hardware.nvidia = {
     modesetting.enable = true;
@@ -42,20 +65,6 @@
     nvidiaSettings = true;
     # "production" est plus stable, "beta" est parfois nécessaire pour les cartes très récentes
     package = config.boot.kernelPackages.nvidiaPackages.production;
-  };
-
-  services.degoog = {
-    enable = true;
-    configurePostgres = true;
-
-    environment = {
-      # DEGOOG_UNIX_SOCKET = "/var/run/degoog/degoog.sock";
-      # Other environment variables can be found at https://degoog-org.github.io/docs/environment-variables.html
-      DEGOOG_SETTINGS_PASSWORDS = "2017";
-      DEGOOG_PUBLIC_INSTANCE = false; # Désactive le mode public
-    };
-
-    # Other option definitions can be found at https://github.com/degoog-org/degoog/blob/main/third-party/nix/module.nix
   };
 
 }
