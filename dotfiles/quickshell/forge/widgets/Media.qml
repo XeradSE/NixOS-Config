@@ -14,10 +14,26 @@ Rectangle {
       id: mediaRow
       spacing: 10
       anchors.centerIn: parent
-        
+
+        Text {
+            id: iconPreviousSong
+            text: "󰒮" 
+            color: "#ffffff"
+            font.family: "JetBrainsMono Nerd Font"
+            font.pixelSize: 14
+        }
+
         Text {
             id: iconText
             text: " " 
+            color: "#ffffff"
+            font.family: "JetBrainsMono Nerd Font"
+            font.pixelSize: 14
+          }
+
+Text {
+            id: iconNextSong
+            text: "󰒭" 
             color: "#ffffff"
             font.family: "JetBrainsMono Nerd Font"
             font.pixelSize: 14
@@ -101,28 +117,48 @@ Rectangle {
         command: ["playerctl", "play-pause"]
     }
 
+    Process {
+      id: playNextProc
+      command: ["playerctl", "next"]
+    }
+
+    Process {
+      id: playPreviousProc
+      command: ["playerctl", "previous"]
+    }
+
     // ------------------------------------------
     // ACTION : Clic Optimiste
     // ------------------------------------------
     MouseArea {
-        anchors.fill: parent
+        height: mediaRow.implicitHeight + 10
+        width: 60
         cursorShape: Qt.PointingHandCursor
         onClicked: {
-            // 1. On envoie l'ordre au lecteur média
-            playPauseProc.running = true
-            
-            // 2. MISE À JOUR OPTIMISTE : On change l'icône instantanément 
-            // pour effacer toute sensation de lag
-            if (iconText.text === "") { // Si c'était en lecture...
-                iconText.text = ""      // ...on affiche Pause immédiatement
-                iconText.color = "#ffffff"
-            } else {
-                iconText.text = ""
-                iconText.color = "#ffffff"
-            }
 
-            // 3. On lance la vraie vérification 200ms plus tard
+          if (mouse.x < 20) {
+            playPreviousProc.running = true
             delayTimer.start()
+          } else if (mouse.x > 19 && mouse.x < 41) {
+              // 1. On envoie l'ordre au lecteur média
+              playPauseProc.running = true
+              
+              // 2. MISE À JOUR OPTIMISTE : On change l'icône instantanément 
+              // pour effacer toute sensation de lag
+              if (iconText.text === "") { // Si c'était en lecture...
+                  iconText.text = ""      // ...on affiche Pause immédiatement
+                  iconText.color = "#ffffff"
+              } else {
+                  iconText.text = ""
+                  iconText.color = "#ffffff"
+              }
+
+              // 3. On lance la vraie vérification 200ms plus tard
+              delayTimer.start()
+            } else if (mouse.x > 40) {
+              playNextProc.running = true
+              delayTimer.start()
+            }
         }
     }
 
