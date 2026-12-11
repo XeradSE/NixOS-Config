@@ -57,8 +57,8 @@ Text {
         stdout: StdioCollector {
             onStreamFinished: {
                 let out = this.text.trim()
-                if (out.length > 83) {
-                    out = out.substring(0, 80) + "..."
+                if (out.length > 79) {
+                    out = out.substring(0, 76) + "..."
                 }
                 songText.text = out
             }
