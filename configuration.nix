@@ -111,7 +111,6 @@
           sha256 = "0pxxi84v6s9a39y84y27a6bsvvmng28fkdbdw167lvrqb5cy9p7c";
         }
         "moe.launcher.an-anime-game-launcher"
-        "moe.launcher.sleepy-launcher"
       ];
 
       # Bonus : mettre à jour les Flatpaks automatiquement en tâche de fond
