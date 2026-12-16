@@ -78,6 +78,13 @@
       ]; # brlaser couvre les modèles Brother HL
     };
 
+    # Indispensable pour détecter automatiquement l'imprimante sur le réseau Wi-Fi
+    avahi = {
+      enable = true;
+      nssmdns4 = true;
+      openFirewall = true;
+    };
+
     # Audio (Pipewire remplace PulseAudio et ALSA)
     pipewire = {
       enable = true;
