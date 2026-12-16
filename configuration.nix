@@ -7,6 +7,25 @@
   inputs,
   ...
 }:
+let
+  antigravity-cli = pkgs.stdenv.mkDerivation {
+    pname = "antigravity-cli";
+    version = "latest";
+
+    # Remplace par fetchurl + dontUnpack = true si ce n'est pas une archive
+    src = pkgs.fetchzip {
+      url = "https://antigravity-cli-auto-updater-974169037036.us-central1.run.app";
+      hash = pkgs.lib.fakeHash;
+    };
+
+    installPhase = ''
+      mkdir -p $out/bin
+      # Adapte le nom du binaire extrait (souvent 'agy' ou 'antigravity')
+      cp agy $out/bin/
+      chmod +x $out/bin/agy
+    '';
+  };
+in
 {
   imports = [
     inputs.skwd-wall.nixosModules.default
@@ -383,6 +402,7 @@
     cmake
     gnumake
     protege
+    antigravity-cli
 
     # ----------------------------------------
     # Gaming (Steam)
