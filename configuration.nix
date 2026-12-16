@@ -363,6 +363,7 @@
     quickshell
     oh-my-zsh
     moonlight-qt
+    system-config-printer
 
     # ----------------------------------------
     # Développement & Outils
