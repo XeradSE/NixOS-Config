@@ -12,7 +12,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    millennium.url = "github:SteamClientHomebrew/Millennium?dir=packages/nix";
     # Le module magique pour gérer Flatpak
     nix-flatpak.url = "github:gmodena/nix-flatpak";
     wlctl.url = "github:aashish-thapa/wlctl";
@@ -77,7 +76,6 @@
               }:
               {
                 nixpkgs.overlays = [
-                  inputs.millennium.overlays.default
                   (final: prev: {
                     moonlight-qt =
                       inputs.nixpkgs-moonlight.legacyPackages.${prev.stdenv.hostPlatform.system}.moonlight-qt;
@@ -124,7 +122,6 @@
               }:
               {
                 nixpkgs.overlays = [
-                  inputs.millennium.overlays.default
                   (final: prev: {
                     moonlight-qt =
                       inputs.nixpkgs-moonlight.legacyPackages.${prev.stdenv.hostPlatform.system}.moonlight-qt;
