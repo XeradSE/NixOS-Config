@@ -298,18 +298,19 @@
 
     ssh.startAgent = true;
 
+    # Goes with the libvirtd virtualisation line
+    virt-manager.enable = true;
   };
 
   # Virtualisation
-  virtualisation.virtualbox.host.enable = true;
-  users.extraGroups.vboxusers.members = [ "xerad" ];
+  # virtualisation.virtualbox.host.enable = true;
+  # users.extraGroups.vboxusers.members = [ "xerad" ];
 
   # virtualisation.waydroid.enable = true;
   # Newer kernel versions may need
   # virtualisation.waydroid.package = pkgs.waydroid-nftables;
 
-  # virtualisation.libvirtd.enable = true;
-  # programs.virt-manager.enable = true;
+  virtualisation.libvirtd.enable = true;
 
   virtualisation.docker.enable = true;
 
