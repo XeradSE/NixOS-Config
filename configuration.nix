@@ -246,7 +246,7 @@
       enable = true;
       remotePlay.openFirewall = true;
       dedicatedServer.openFirewall = true;
-      package = pkgs.steamWithMillennium;
+      # package = pkgs.steamWithMillennium;
       gamescopeSession.enable = true;
     };
     gamemode.enable = true;
@@ -400,7 +400,6 @@
     # ----------------------------------------
     # Gaming (Hors Steam)
     lutris
-    heroic
     prismlauncher # minecraft
     wineWow64Packages.staging # Wine avec support 32/64 bits
     winetricks
