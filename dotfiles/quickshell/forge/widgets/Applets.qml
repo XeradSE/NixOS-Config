@@ -31,7 +31,7 @@ Rectangle {
                 Process {
                   id: wifiProc
                   // Commande pour récupérer le nom du réseau WiFi actif sous KDE
-                  command: ["sh", "-c", "nmcli -t -f active,ssid dev wifi | grep '^yes' | cut -d: -f2 || echo 'Déconnecté'"]
+                  command: ["sh", "-c", "nmcli -t -f active,ssid dev wifi | grep '^oui' | cut -d: -f2 || echo 'Déconnecté'"]
                   stdout: StdioCollector {
                     onStreamFinished: {
                       let out = this.text.trim()
